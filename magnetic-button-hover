@@ -1,0 +1,50 @@
+<!-- HTML -->
+<div class="magnetic-wrap">
+  <button class="magnetic-btn">
+    Hover Me
+  </button>
+</div>
+
+
+
+/* CSS */
+body {
+  background: #0f172a;
+  font-family: Arial, sans-serif;
+}
+.magnetic-wrap {
+  display: inline-block;
+}
+.magnetic-btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 16px 35px rgba(139,92,246,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: transform 180ms ease, box-shadow 300ms ease;
+}
+.magnetic-btn:hover {
+  box-shadow: 0 16px 35px rgba(139,92,246,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+
+
+// JavaScript
+const wrap = document.querySelector(".magnetic-wrap");
+const btn = document.querySelector(".magnetic-btn");
+
+wrap.addEventListener("mousemove", (e) => {
+  const rect = wrap.getBoundingClientRect();
+  const x = e.clientX - rect.left - rect.width / 2;
+  const y = e.clientY - rect.top - rect.height / 2;
+  
+  btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+});
+
+wrap.addEventListener("mouseleave", () => {
+  btn.style.transform = "translate(0,0)";
+});
